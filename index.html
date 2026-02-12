@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Bandhul | Our Story</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,700&family=Quicksand:wght@300;500&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: white;
+    background: #050108;
+    overscroll-behavior: none; 
+}
+
+/* 🌌 Galaxy Background */
+#galaxy {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 0, 150, 0.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(0, 150, 255, 0.15), transparent 40%),
+        radial-gradient(circle at center, #11001a 0%, #000000 100%);
+    z-index: -3;
+}
+
+/* ✨ Starfield */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 🌠 Shooting Star */
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(-45deg, white, transparent);
+    opacity: 0;
+    animation: shoot 3s linear infinite;
+}
+
+@keyframes shoot {
+    0% { transform: translateX(0) translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    30% { transform: translateX(-400px) translateY(400px); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Constellation SVG */
+#constellation-svg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.constellation-line {
+    stroke: rgba(255, 77, 109, 0.2);
+    stroke-width: 1;
+}
+
+/* Interactive Stars */
+.star-point {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 15px white, 0 0 30px #ff4d6d;
+    animation: pulseStar 3s infinite ease-in-out;
+    cursor: pointer;
+    z-index: 20;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 1s ease, transform 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.star-point::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+}
+
+@keyframes pulseStar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Card Styling */
+.card {
+    position: relative;
+    z-index: 30;
+    background: rgba(10, 2, 8, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 30px 20px;
+    width: 85%;
+    max-width: 360px;
+    text-align: center;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.story-p {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+    font-size: 1rem;
+    color: #f8f8f8;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ff4d6d, #a4133c);
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    color: white;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+/* Center Message Popup */
+#msg-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 300px;
+    padding: 25px;
+    background: rgba(15, 5, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 77, 109, 0.5);
+    border-radius: 25px;
+    display: none;
+    z-index: 100;
+    text-align: center;
+}
+
+/* Tap Me Button */
+#tap-me {
+    position: fixed;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 110;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.7);
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* FIXED CENTERING FOR FINAL PAGE */
+#final-wrap {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: radial-gradient(circle, #2b001a, #000);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    justify-content: center; /* Centers vertically */
+    align-items: center;     /* Centers horizontally */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box; /* Crucial for mobile centering */
+}
+
+#final-wrap h2, #final-wrap p {
+    margin: 10px 0; /* Clear default margins that push things off center */
+    width: 100%;
+}
+
+#instruction-text {
+    position: fixed;
+    top: 12%;
+    width: 100%;
+    text-align: center;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.6);
+    z-index: 5;
+    text-transform: uppercase;
+    display: none;
+}
+
+.final-h2 {
+    font-size: 2.8rem;
+}
+</style>
+</head>
+
+<body>
+
+<div id="galaxy"></div>
+<div id="instruction-text">Touch the glowing stars</div>
+
+<svg id="constellation-svg">
+    <line x1="20%" y1="20%" x2="80%" y2="30%" class="constellation-line" />
+    <line x1="80%" y1="30%" x2="85%" y2="80%" class="constellation-line" />
+    <line x1="85%" y1="80%" x2="15%" y2="70%" class="constellation-line" />
+    <line x1="15%" y1="70%" x2="20%" y2="20%" class="constellation-line" />
+</svg>
+
+<div id="s1" class="star-point" style="top:20%;left:20%;" onclick="revealStar(0)"></div>
+<div id="s2" class="star-point" style="top:30%;left:80%;" onclick="revealStar(1)"></div>
+<div id="s3" class="star-point" style="top:80%;left:85%;" onclick="revealStar(2)"></div>
+<div id="s4" class="star-point" style="top:70%;left:15%;" onclick="revealStar(3)"></div>
+
+<div id="msg-popup"></div>
+
+<button id="tap-me" onclick="showFinal()">A message for you ❤️</button>
+
+<div id="final-wrap">
+    <h2 class="final-h2">Happy Kiss Day, sweetheart! 💋</h2>
+    <p class="story-p" style="max-width: 320px; color: #ffd1dc; margin-left: auto; margin-right: auto;">
+        Bandhul, you are the masterpiece I never want to stop painting. <br><br>
+        Thank you for being my favorite memory, my present peace, and my future hope. <br><br>
+        <b>Forever is better with you.</b>
+    </p>
+</div>
+
+<div class="card" id="main-card">
+    <div id="content">
+        <h2>Hey Bandhul... ✨</h2>
+        <p class="story-p">
+        Sometimes, the universe gives you a second chance to finish a story that was always meant to be a masterpiece.
+        </p>
+    </div>
+    <button class="btn" onclick="nextChapter()">Begin our journey</button>
+</div>
+
+<script>
+/* 🌌 Background stars and logic stay exactly the same */
+for(let i=0;i<80;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    const size=Math.random()*2+1;
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(star);
+}
+
+setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="shooting-star";
+    s.style.top=Math.random()*40+"%";
+    s.style.left=Math.random()*100+"%";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+},5000);
+
+const chapters = [
+    {
+        title:"The First Spark 🥂",
+        text:"Seven years ago, it was <b>Hotshot</b>. A glittery night and our first kiss that changed the gravity of my world.",
+        btn:"Then, the detour..."
+    },
+    {
+        title:"The Quiet Return 🌙",
+        text:"Four months ago in <b>Bengaluru</b>, holding your hand... I realized that home isn't a place, it's you.",
+        btn:"That night..."
+    },
+    {
+        title:"Destiny’s Kiss 💖",
+        text:"Some souls are tied by an invisible thread. No matter the distance, they always find their way back.",
+        btn:"Almost there..."
+    },
+    {
+        title:"My Favorite Memory 💋",
+        text:"Every kiss with you feels like a beautiful secret the world isn't allowed to know.",
+        btn:"Touch the stars, my dear sparkling star"
+    }
+];
+
+const starMsgs=[
+    "You are my <b>North Star</b>—the one I’ll always find my way back to. ❤️",
+    "In your eyes, I see a <b>universe</b> I could get lost in forever. ✨",
+    "Seven years later and one look from you still gives me <b>butterflies</b>. 🦋",
+    "The world is loud, but with you, everything falls silent. I love <b>our nights</b>. 🤝"
+];
+
+let current=0;
+let clickedStars = new Set();
+
+function nextChapter(){
+    const card=document.getElementById('main-card');
+    const content=document.getElementById('content');
+    const btn=document.querySelector('.btn');
+    card.style.opacity='0';
+    setTimeout(()=>{
+        content.innerHTML=`<h2>${chapters[current].title}</h2><p class="story-p">${chapters[current].text}</p>`;
+        btn.innerText=chapters[current].btn;
+        if(current===chapters.length-1) btn.onclick=unlockGalaxy;
+        card.style.opacity='1';
+        current++;
+    },600);
+}
+
+function unlockGalaxy(){
+    document.getElementById('main-card').style.display = "none";
+    document.getElementById('instruction-text').style.display = "block";
+    document.querySelectorAll('.star-point').forEach(s => {
+        s.style.pointerEvents = 'auto';
+        s.style.opacity = '1';
+    });
+}
+
+function revealStar(idx){
+    clickedStars.add(idx);
+    const pop=document.getElementById('msg-popup');
+    pop.innerHTML= `<p style="font-family:'Playfair Display'; line-height:1.6; font-size: 1.1rem; color:white;">${starMsgs[idx]}</p>
+                    <p style="font-size: 0.75rem; color: #ff4d6d; margin-top:12px; font-weight:bold;">Tap anywhere to close</p>`;
+    pop.style.display='block';
+    if(clickedStars.size === 4) document.getElementById('tap-me').style.display = "block";
+}
+
+window.onclick = function(event) {
+    const pop = document.getElementById('msg-popup');
+    if (pop.style.display === 'block' && !event.target.classList.contains('star-point')) {
+        pop.style.display = 'none';
+    }
+}
+
+function showFinal() {
+    document.getElementById('final-wrap').style.display = "flex";
+}
+</script>
+
+</body>
+</html>
